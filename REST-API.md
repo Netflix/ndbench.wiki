@@ -33,14 +33,15 @@ Data Backfill:
 
 ## Status API
 Status checks:		
-``
-/ndbench/driver/{getRead/Write}Status
-/ndbench/driver/getserverstatus
-``
+
+    /ndbench/driver/{getRead/Write}Status
+    /ndbench/driver/getserverstatus
+
 
 ## Stats API
 Stats:	/ndbench/driver/stats
 
 ## Misc
 shutdown:	`/ndbench/driver/shutdownclient`
+
 getDrivers: 	`/ndbench/driver/getdrivers`
