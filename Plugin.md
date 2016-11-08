@@ -6,7 +6,7 @@ TL;DR An example on how to create a plugin can be found in [ndbench-sample-plugi
 The first step is to create a package with the corresponding name of the plugin suite. For example see [ndbench-sample-plugins](https://github.com/Netflix/ndbench/tree/master/ndbench-sample-plugins) for a test plugin suite, [ndbench-dyno-plugins](https://github.com/Netflix/ndbench/tree/master/ndbench-dyno-plugins) for Dynomite plugins and [ndbench-cass-plugins](https://github.com/Netflix/ndbench/tree/master/ndbench-cass-plugins) for Cassandra plugins and so forth.
 
 
-### Compile Plugins
+## Compile Plugins
 Inside the package, a `build.gradlew is needed. An example is seen below
 
 
@@ -22,5 +22,13 @@ Inside the package, a `build.gradlew is needed. An example is seen below
 `}`
 
 
-### Plugin API
+## Plugin API
 
+
+## Checking Plugin
+
+In order to verify if plugin has been loaded, check the output for logs for the following
+
+`
+21:30:36,853  INFO NdBenchGuiceModule:84 - Installing NdBenchClientPlugin: com.netflix.ndbench.plugin.sample.InMemoryTestPlugin with Annotation: InMemoryTest
+`
