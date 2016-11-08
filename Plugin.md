@@ -30,5 +30,5 @@ Inside the package, a `build.gradlew is needed. An example is seen below
 In order to verify if plugin has been loaded, check the output for logs for the following
 
 `
-21:30:36,853  INFO NdBenchGuiceModule:84 - Installing NdBenchClientPlugin: com.netflix.ndbench.plugin.sample.InMemoryTestPlugin with Annotation: InMemoryTest
+INFO NdBenchGuiceModule:84 - Installing NdBenchClientPlugin: com.netflix.ndbench.plugin.sample.InMemoryTestPlugin with Annotation: InMemoryTest
 `
