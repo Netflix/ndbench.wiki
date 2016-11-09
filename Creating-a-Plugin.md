@@ -31,13 +31,10 @@ Inside the package, a `build.gradle` is needed. An example on how to add one or 
 ```
 dependencies {
     compile project(':ndbench-api')
+    // Add dependencies needed for plugin below
+    
     //Datastax - Cassandra Java driver
     compile group: 'com.datastax.cassandra', name: 'cassandra-driver-core', version: '3.1.0'
-
-    //Netflix - Cassandra Astyanax
-    compile group: 'com.netflix.astyanax', name: 'astyanax-core', version: 'latest.release'
-    compile group: 'com.netflix.astyanax', name: 'astyanax-thrift', version: 'latest.release'
-    compile group: 'com.netflix.astyanax', name: 'astyanax-cassandra', version: 'latest.release'
 }
 ```
 
