@@ -25,7 +25,7 @@ public class <ClassName> extends NdBenchBaseClient {
 * Run workflow for functional test: `String runWorkFlow() throws Exception;`
 
 ## Compile Plugins
-Inside the package, a `build.gradlew` is needed. An example on how to add one or more plugins is seen below
+Inside the package, a `build.gradle` is needed. An example on how to add one or more plugins is seen below
 
 
 ```
