@@ -7,7 +7,7 @@ The first step is to create a package with the corresponding name of the plugin 
 
 
 ## Compile Plugins
-Inside the package, a `build.gradlew is needed. An example is seen below
+Inside the package, a `build.gradlew` is needed. An example on how to add one or more plugins is seen below
 
 
 ```
