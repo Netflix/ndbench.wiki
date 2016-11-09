@@ -4,6 +4,8 @@ TL;DR An example on how to create a plugin can be found in [ndbench-sample-plugi
 ## Package
 The first step is to create a package with the corresponding name of the plugin suite. For example see [ndbench-sample-plugins](https://github.com/Netflix/ndbench/tree/master/ndbench-sample-plugins) for a test plugin suite, [ndbench-dyno-plugins](https://github.com/Netflix/ndbench/tree/master/ndbench-dyno-plugins) for Dynomite plugins and [ndbench-cass-plugins](https://github.com/Netflix/ndbench/tree/master/ndbench-cass-plugins) for Cassandra plugins and so forth.
 
+The package finally needs to be added in [settings.gradle](https://github.com/Netflix/ndbench/blob/master/settings.gradle).
+
 ## NdBenchBaseClient
 Developing a plugin requires extending NdBenchBaseClient and adding the annotation on `NdBenchClientPlugin`. Hence the class declaration can be as follows
 
