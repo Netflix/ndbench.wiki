@@ -41,7 +41,7 @@ dependencies {
 }
 ```
 
-## Checking Plugin
+## Verifying Plugin
 
 In order to verify if plugin has been loaded, check the output for logs for the following
 
