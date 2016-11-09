@@ -31,6 +31,7 @@ Inside the package, a `build.gradle` is needed. An example on how to add one or 
 ```
 dependencies {
     compile project(':ndbench-api')
+
     // Add dependencies needed for plugin below
     
     //Datastax - Cassandra Java driver
