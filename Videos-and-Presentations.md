@@ -1,0 +1,1 @@
+* Cassandra Summit 2016. [Video](https://www.youtube.com/watch?v=-3I9zyuj1Bo)
