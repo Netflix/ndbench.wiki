@@ -1,0 +1,1 @@
+Plugins is the core of the NDBench functionality. In the subsections we describe the technology behind the Plugin and how to create a plugin.
