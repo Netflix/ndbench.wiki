@@ -4,8 +4,6 @@ NDbench operations can be controlled either through a REST API or from a UI. A s
 
 ## Load Properties
 
-Load Properties
-
 NDBench provides a variety of input parameters that are loaded dynamically and can dynamically change during the workload test. The following parameters can be configured on a per node basis:
 * `numKeys`: the sample space for the randomly generated keys
 * `numValues`: the sample space for the generated values
@@ -15,3 +13,8 @@ NDBench provides a variety of input parameters that are loaded dynamically and c
 * `writeRateLimit`/`readRateLimit`: the number of writes per second and reads per seconds
 * `userVariableDataSize`: boolean to enable or disable the ability of the payload to be randomly generated.
 
+## Workload Types
+
+NDBench offers pluggable load tests. Currently, it offers two modes -- 
+* random traffic
+* sliding window traffic: The sliding window test is a more sophisticated test that can concurrently exercise data that is repetitive inside the window, thereby providing a combination of temporally local data and spatially local data. This test is important as we want to exercise both the caching layer provided by the data store system, as well as the disk’s IOPS (Input/Output Operations Per Second).
