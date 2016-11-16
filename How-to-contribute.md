@@ -1,0 +1,1 @@
+Please see [CONTRIBUTING](https://github.com/Netflix/ndbench/blob/master/CONTRIBUTING.md).
