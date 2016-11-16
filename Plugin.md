@@ -1,3 +1,7 @@
+# How Plugins are loaded
+
+
+# Create a Plugin
 
 TL;DR An example on how to create a plugin can be found in [ndbench-sample-plugin](https://github.com/Netflix/ndbench/tree/master/ndbench-sample-plugins)
 
