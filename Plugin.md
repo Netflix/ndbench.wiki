@@ -1,7 +1,7 @@
 # How Plugins are loaded
 
 
-# Create a Plugin
+# Create a Programmatic Plugin
 
 TL;DR An example on how to create a plugin can be found in [ndbench-sample-plugin](https://github.com/Netflix/ndbench/tree/master/ndbench-sample-plugins)
 
@@ -52,3 +52,5 @@ In order to verify if plugin has been loaded, check the output for logs for the 
 `
 INFO NdBenchGuiceModule:84 - Installing NdBenchClientPlugin: com.netflix.ndbench.plugin.sample.InMemoryTestPlugin with Annotation: InMemoryTest
 `
+
+# Dynamic Plugin
