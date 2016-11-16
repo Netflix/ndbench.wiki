@@ -18,3 +18,7 @@ NDBench provides a variety of input parameters that are loaded dynamically and c
 NDBench offers pluggable load tests. Currently, it offers two modes -- 
 * random traffic
 * sliding window traffic: The sliding window test is a more sophisticated test that can concurrently exercise data that is repetitive inside the window, thereby providing a combination of temporally local data and spatially local data. This test is important as we want to exercise both the caching layer provided by the data store system, as well as the disk’s IOPS (Input/Output Operations Per Second).
+
+## Load Generation
+
+Load can be generated individually for each node on the application side, or all nodes can generate reads and writes simultaneously. Moreover, NDBench provides the ability to use the “backfill” feature in order to start the workload with hot data. This helps in reducing the ramp-up time of the benchmark.
