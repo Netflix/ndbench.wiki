@@ -9,4 +9,5 @@
 * [[How to contribute]]
 * [[NDBench at Netflix]]
 * [[Videos and Presentations]]
-* [[FAQ]]  
+* [[Contact]]
+* [[Help]]
