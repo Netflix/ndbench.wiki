@@ -1,5 +1,6 @@
 * [[Home]]  
 * [[Why NDBench]]
+* [[NDBench Architecture]]
 * [[Plugin]]
   * [[How Plugins Work]]  
   * [[Create a Plugin]] 
