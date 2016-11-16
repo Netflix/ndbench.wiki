@@ -7,3 +7,5 @@ We currently provide the following client plugins -- [Datastax Java Driver for C
 
 NDBench-core is the core component of NDBench, where one can further tune workload settings. 
 
+![NDBench Architecture](https://cloud.githubusercontent.com/assets/4562887/20361729/8d194d9e-abed-11e6-92c4-8379bf8ed90d.png)
+
