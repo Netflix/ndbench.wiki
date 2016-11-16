@@ -10,4 +10,3 @@
 * [[NDBench at Netflix]]
 * [[Videos and Presentations]]
 * [[Contact]]
-* [[Help]]
