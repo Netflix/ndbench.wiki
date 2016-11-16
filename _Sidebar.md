@@ -6,6 +6,6 @@
   * [[How Plugins Work]]  
   * [[Create a Plugin]] 
 * [[How to contribute]]
-* [[Using NDBench]]
+* [[NDBench at Netflix]]
 * [[Videos and Presentations]]
 * [[FAQ]]  
