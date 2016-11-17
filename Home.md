@@ -9,11 +9,12 @@ Netflix Data Benchmark (NDBench) is pluggable cloud-enabled benchmarking tool th
 
 # High Level Features
 * Runs for infinite amount time
+* Allows runtime changes of the input parameters 
 * Collects metrics for
-** Various Instance types comparison
-** Varying data models in terms of payload, shard and comparators
-** Different driver(s) versions 
-** Pluggable architecture enables working with various datastores (Cassandra, Dyno, ES etc.,)
+ * Various Instance types comparison
+ * Varying data models in terms of payload, shard and comparators
+ * Different driver(s) versions 
+ * Pluggable architecture enables working with various datastores (Cassandra, Dyno, ES etc.,)
 
 
 
