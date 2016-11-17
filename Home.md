@@ -1,6 +1,6 @@
 # What is NDBench ?
 
-Netflix Data Benchmark (NDBench) is pluggable cloud-enabled benchmarking tool that can be used across any data store system. NDBench provides plugin support for the major data store systems that we use -- Cassandra (Thrift and CQL), [Dynomite](https://github.com/Netflix/dynomite) (Redis), and Elasticsearch. It can also be extended to other client APIs.
+Netflix Data Benchmark (NDBench) is pluggable cloud-enabled benchmarking tool that can be used across any data store system. NDBench provides plugin support for the major data store systems that we use -- [Cassandra](http://cassandra.apache.org/) (Thrift and CQL), [Dynomite](https://github.com/Netflix/dynomite) (Redis), and Elasticsearch. It can also be extended to other client APIs.
 
 * Netflix Data perftest harness framework
 * Helps Data teams move fast with load / performance tests
@@ -14,7 +14,7 @@ Netflix Data Benchmark (NDBench) is pluggable cloud-enabled benchmarking tool th
  * Various Instance types comparison
  * Varying data models in terms of payload, shard and comparators
  * Different driver(s) versions 
- * Pluggable architecture enables working with various datastores (Cassandra, Dyno, ES etc.,)
+ * Pluggable architecture enables working with various datastores ([Cassandra](http://cassandra.apache.org/), [Dynomite](https://github.com/Netflix/dynomite), [Elastic Search](https://github.com/elastic/elasticsearch) etc.,)
 
 
 
