@@ -4,7 +4,7 @@ Netflix Data Benchmark (NDBench) is pluggable cloud-enabled benchmarking tool th
 
 * Netflix Data perftest harness framework
 * Helps Data teams move fast with load / performance tests
-* Well integrated with Netflix infrastructure (Archaius, Atlas, Discovery and Platform services)
+* Well integrated with the Netflix OSS infrastructure
 * Side by side comparison of different performance runs
 
 # High Level Features
