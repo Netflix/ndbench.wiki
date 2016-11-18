@@ -6,6 +6,7 @@
 * [[Plugin]]
   * [[How Plugins Work]]  
   * [[Create a Plugin]] 
+  * [[Dynamic Plugin]] 
 * [[How to contribute]]
 * [[NDBench at Netflix]]
 * [[Videos and Presentations]]
