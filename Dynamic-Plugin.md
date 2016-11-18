@@ -2,7 +2,7 @@ Dynamic Plugin in NDBench is supported for `Java`/ `Groovy script`. A user can w
 
 Below is an example of one such Dynamic Plugin
 
-```
+```java
 package com.netflix.ndbench.plugin.sample;
 
     import com.google.common.collect.Maps;
