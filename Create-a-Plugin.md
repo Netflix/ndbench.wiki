@@ -38,9 +38,20 @@ dependencies {
 }
 ```
 
-The package finally needs to be added in [settings.gradle](https://github.com/Netflix/ndbench/blob/master/settings.gradle). Example of adding package to `settings.gradle`
+The package finally needs to be added in [settings.gradle](https://github.com/Netflix/ndbench/blob/master/settings.gradle) and [build.gradle](https://github.com/Netflix/ndbench/blob/master/ndbench-web/build.gradle) inside `ndbench-web`. 
 
-```include 'ndbench-sample-plugins', 'ndbench-dyno-plugins'```
+Example of adding package to `settings.gradle`
+
+```
+include 'ndbench-sample-plugins', 'ndbench-dyno-plugins'
+```
+
+Example of adding package inside `dependencies` section of `build.gradle` in `ndbench-web`
+```
+compile project(':ndbench-dyno-plugins')
+compile project(':ndbench-sample-plugins')
+```
+
 ## Verifying Plugin
 
 In order to verify if plugin has been loaded, check the output for logs for the following
