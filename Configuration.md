@@ -10,6 +10,31 @@ NDBench leverages [Guice](https://github.com/google/guice) to reduce repetition 
 
 To use NDBench on AWS, you need to replace `LocalClusterDiscovery` with `AWSLocalClusterDiscovery`.
 
-### How to Use Configuration source:
+### How to Use Configuration source/ Properties:
 
-Properties inherently use [Archaius](https://github.com/Netflix/Archaius) configuration. Hence you can either configure the properties or pass them through local properties. (e.g. [laptop.properties](https://github.com/Netflix/ndbench/tree/master/ndbench-web/src/main/resources) or System properties)
+[Configuration Package](https://github.com/Netflix/ndbench/tree/master/ndbench-core/src/main/java/com/netflix/ndbench/core/config) provides a variety of properties which can be used to configure NDBench
+
+[PropertiesConfigSource](https://github.com/Netflix/ndbench/blob/master/ndbench-core/src/main/java/com/netflix/ndbench/core/config/PropertiesConfigSource.java)  class reads properties from "NdBench.properties" and reads all the properties provided in configuration.
+
+[System Properties](https://github.com/Netflix/ndbench/blob/master/ndbench-core/src/main/java/com/netflix/ndbench/core/config/SystemPropertiesConfigSource.java) class reads properties from "System.getProperties()" and reads all the properties provided.
+
+[Properties Interface](https://github.com/Netflix/ndbench/blob/master/ndbench-core/src/main/java/com/netflix/ndbench/core/config/IConfiguration.java) This interface is a placeholder for all the methods related to configuration.
+
+[Properties Implementor](https://github.com/Netflix/ndbench/blob/master/ndbench-core/src/main/java/com/netflix/ndbench/core/config/NdBenchConfiguration.java) This class implements above interface and also provides default properties to use.
+
+### How to Use Properties:
+
+Properties inherently use [Archaius](https://github.com/Netflix/Archaius) configuration.
+
+But you can use any of the above methods to supply properties whichever way you would like. (eg. NdBench.properties or System properties)
+
+_**Another way**_ to provide your properties is by  implementing IConfiguration interface.
+
+
+
+
+
+
+
+
+
