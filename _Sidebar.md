@@ -5,7 +5,7 @@
 * [[Configuration]]
 * [[Plugin]]
   * [[How Plugins Work]]  
-  * [[Create a Plugin]] 
+  * [[Compiled Plugin]] 
   * [[Dynamic Plugin]] 
 * [[How to contribute]]
 * [[NDBench at Netflix]]
