@@ -6,7 +6,7 @@ The first step is to create a package with the corresponding name of the plugin 
 ## NdBenchBaseClient
 Developing a plugin requires extending NdBenchBaseClient and adding the annotation on `NdBenchClientPlugin`. Hence the class declaration can be as follows
 
-```
+```java
 @Singleton
 @NdBenchClientPlugin("<PluginName>")
 public class <ClassName> extends NdBenchBaseClient {
@@ -27,7 +27,7 @@ public class <ClassName> extends NdBenchBaseClient {
 Inside the package, a `build.gradle` is needed. An example on how to add one or more plugins is seen below
 
 
-```
+```groovy
 dependencies {
     compile project(':ndbench-api')
 
@@ -42,12 +42,12 @@ The package finally needs to be added in [settings.gradle](https://github.com/Ne
 
 Example of adding package to `settings.gradle`
 
-```
+```groovy
 include 'ndbench-sample-plugins', 'ndbench-dyno-plugins'
 ```
 
 Example of adding package inside `dependencies` section of `build.gradle` in `ndbench-web`
-```
+```groovy
 compile project(':ndbench-dyno-plugins')
 compile project(':ndbench-sample-plugins')
 ```
@@ -56,8 +56,8 @@ compile project(':ndbench-sample-plugins')
 
 In order to verify if plugin has been loaded, check the output for logs for the following
 
-`
+```java
 INFO NdBenchGuiceModule:84 - Installing NdBenchClientPlugin: com.netflix.ndbench.plugin.sample.InMemoryTestPlugin with Annotation: InMemoryTest
-`
+```
 
 
