@@ -1,5 +1,3 @@
-# Dynamic Plugin
-
 Dynamic Plugin in NDBench is supported for `Java`/ `Groovy script`. A user can write scripts in `Java`/`Groovy` to add new workloads without going through compile, build and deployment phases for any quick or short running workloads. Dynamic Plugin is just an implementation of the `NdBenchClient` plugin interface. 
 
 Below is an example of one such Dynamic Plugin
