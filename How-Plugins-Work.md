@@ -1,5 +1,6 @@
+NDBench Plugins are implemented by leveraging [Guice BindingAnnotations](https://github.com/google/guice/wiki/BindingAnnotations) and [Guice Extensions](https://github.com/google/guice/wiki/Multibindings)
 
-Plugins are registered in `NdBench-Core` at startup time by leveraging [Guice MapBinder](https://github.com/google/guice/wiki/Multibindings) implementation. 
+Plugins are registered in `NdBench-Core` at startup with the help of [Guice MapBinder](https://github.com/google/guice/wiki/Multibindings) implementation. 
 
 All classes which are annotated with [@NdBenchClientPlugin](https://github.com/Netflix/ndbench/blob/master/ndbench-api/src/main/java/com/netflix/ndbench/api/plugin/annotations/NdBenchClientPlugin.java) are installed/ registered as plugins at startup time.
 
