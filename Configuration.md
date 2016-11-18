@@ -10,7 +10,7 @@ NDBench leverages [Guice](https://github.com/google/guice) to reduce repetition 
 
 To use NDBench on AWS, you need to replace `LocalClusterDiscovery` with `AWSLocalClusterDiscovery`.
 
-## How to Use Configuration Properties:
+## How to Use Configuration Source:
 
 [Configuration Package](https://github.com/Netflix/ndbench/tree/master/ndbench-core/src/main/java/com/netflix/ndbench/core/config) provides a variety of properties which can be used to configure NDBench
 
