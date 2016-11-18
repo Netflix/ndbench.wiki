@@ -26,7 +26,7 @@ To use NDBench on AWS, you need to replace `LocalClusterDiscovery` with `AWSLoca
 
 Properties inherently use [Archaius](https://github.com/Netflix/Archaius) configuration.
 
-But you can use any of the above methods to supply properties whichever way you would like. (eg. NdBench.properties or System properties)
+But you can use any of the above methods to supply properties whichever way you would like. (eg. [NdBench.properties](https://github.com/Netflix/ndbench/blob/master/ndbench-core/src/main/resources/NdBench.properties) or System properties)
 
 _**Another way**_ to provide your properties is by  implementing IConfiguration interface.
 
