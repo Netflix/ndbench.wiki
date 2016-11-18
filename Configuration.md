@@ -2,11 +2,12 @@ NDBench leverages [Guice](https://github.com/google/guice) to reduce repetition 
 
 
 ## Default Implementation
-
-        bind(IConfiguration.class).to(NdBenchConfiguration.class);
-        bind(NdBenchMonitor.class).to(FakeMonitor.class);
-        bind(IClusterDiscovery.class).to(LocalClusterDiscovery.class);
-        bind(DataGenerator.class).to(StringDataGenerator.class);
+```java
+bind(IConfiguration.class).to(NdBenchConfiguration.class);
+bind(NdBenchMonitor.class).to(FakeMonitor.class);
+bind(IClusterDiscovery.class).to(LocalClusterDiscovery.class);
+bind(DataGenerator.class).to(StringDataGenerator.class);
+```
 
 To use NDBench on AWS, you need to replace `LocalClusterDiscovery` with `AWSLocalClusterDiscovery`.
 
