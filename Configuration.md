@@ -2,7 +2,7 @@ NDBench leverages [Guice](https://github.com/google/guice) to reduce repetition 
 
 
 ## Default Implementation
-```java
+```python
 bind(IConfiguration.class).to(NdBenchConfiguration.class);
 bind(NdBenchMonitor.class).to(FakeMonitor.class);
 bind(IClusterDiscovery.class).to(LocalClusterDiscovery.class);
