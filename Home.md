@@ -1,6 +1,6 @@
 # What is NDBench ?
 
-<center>![NDBench logo](img/ndbench-blend-type.png?raw=true =300x300)</center>
+<center>![NDBench logo](https://github.com/Netflix/ndbench/blob/master/img/ndbench-blend-type.png?raw=true =300x300)</center>
 
 Netflix Data Benchmark (NDBench) is a pluggable cloud-enabled benchmarking tool that can be used across any data store system. NDBench provides plugin support for the major data store systems that we use -- [Cassandra](http://cassandra.apache.org/) (Thrift and CQL), [Dynomite](https://github.com/Netflix/dynomite) (Redis), and [Elasticsearch](https://github.com/elastic/elasticsearch). It can also be extended to other client APIs.
 
