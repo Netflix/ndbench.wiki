@@ -15,7 +15,7 @@ To use NDBench on AWS, you need to replace `LocalClusterDiscovery` with `AWSLoca
 
 [Configuration Package](https://github.com/Netflix/ndbench/tree/master/ndbench-core/src/main/java/com/netflix/ndbench/core/config) provides a variety of properties which can be used to configure NDBench
 
-[PropertiesConfigSource](https://github.com/Netflix/ndbench/blob/master/ndbench-core/src/main/java/com/netflix/ndbench/core/config/PropertiesConfigSource.java)  class reads properties from "NdBench.properties" and reads all the properties provided in configuration.
+[PropertiesConfigSource](https://github.com/Netflix/ndbench/blob/master/ndbench-core/src/main/java/com/netflix/ndbench/core/config/PropertiesConfigSource.java)  class reads properties from "application.properties" and reads all the properties provided in configuration.
 
 [System Properties](https://github.com/Netflix/ndbench/blob/master/ndbench-core/src/main/java/com/netflix/ndbench/core/config/SystemPropertiesConfigSource.java) class reads properties from "System.getProperties()" and reads all the properties provided.
 
@@ -27,7 +27,7 @@ To use NDBench on AWS, you need to replace `LocalClusterDiscovery` with `AWSLoca
 
 Properties inherently use [Archaius](https://github.com/Netflix/Archaius) configuration.
 
-But you can use any of the above methods to supply properties whichever way you would like. (eg. [NdBench.properties](https://github.com/Netflix/ndbench/blob/master/ndbench-core/src/main/resources/application.properties) or System properties)
+But you can use any of the above methods to supply properties whichever way you would like. (eg. [application.properties](https://github.com/Netflix/ndbench/blob/master/ndbench-core/src/main/resources/application.properties) or System properties)
 
 _**Another way**_ to provide your properties is by implementing IConfiguration interface.
 
