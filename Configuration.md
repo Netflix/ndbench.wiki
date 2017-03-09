@@ -3,7 +3,6 @@ NDBench leverages [Guice](https://github.com/google/guice) to reduce repetition 
 
 ## Default Implementation
 ```python
-bind(IConfiguration.class).to(NdBenchConfiguration.class);
 bind(NdBenchMonitor.class).to(FakeMonitor.class);
 bind(IClusterDiscovery.class).to(LocalClusterDiscovery.class);
 bind(DataGenerator.class).to(StringDataGenerator.class);
@@ -11,23 +10,78 @@ bind(DataGenerator.class).to(StringDataGenerator.class);
 
 To use NDBench on AWS, you need to replace `LocalClusterDiscovery` with `AWSLocalClusterDiscovery`.
 
-## How to Use Configuration Source:
+NdBench Configuration
+===================
 
-[Configuration Package](https://github.com/Netflix/ndbench/tree/master/ndbench-core/src/main/java/com/netflix/ndbench/core/config) provides a variety of properties which can be used to configure NDBench
+## How to Use Configuration and Properties.
 
-[PropertiesConfigSource](https://github.com/Netflix/ndbench/blob/master/ndbench-core/src/main/java/com/netflix/ndbench/core/config/PropertiesConfigSource.java)  class reads properties from "application.properties" and reads all the properties provided in configuration.
+NdBench configuration is backed by **Netflix OSS** - **[Archaius2](https://github.com/Netflix/archaius/tree/2.x)** implementation
 
-[System Properties](https://github.com/Netflix/ndbench/blob/master/ndbench-core/src/main/java/com/netflix/ndbench/core/config/SystemPropertiesConfigSource.java) class reads properties from "System.getProperties()" and reads all the properties provided.
+----------
 
-[Properties Interface](https://github.com/Netflix/ndbench/blob/master/ndbench-core/src/main/java/com/netflix/ndbench/core/config/IConfiguration.java) This interface is a placeholder for all the methods related to configuration.
 
-[Properties Implementor](https://github.com/Netflix/ndbench/blob/master/ndbench-core/src/main/java/com/netflix/ndbench/core/config/NdBenchConfiguration.java) This class implements above interface and also provides default properties to use.
+Default Configuration prefix - `ndbench.config.`
+
+
+Configurations at component level 
+-------------
+
+
+> **Note:**
+Every config has to be prefixed with configuration prefix mentioned above
+
+
+[Archaius2](https://github.com/Netflix/archaius/tree/2.x) provides a variety of property sources which can be used to configure NDBench
+
+
+#### Data generator configurations
+
+| Config Name     | Default value | Description   |
+| :------- | :---- | :--- |
+| numKeys | 1000 |  Number of Keys to be generated and stored in memory of NdBench instance     |
+| numValues    | 200   |  Number of values to be generated and stored in memory of NdBench instance   |
+| dataSize     | 128    |  Data Size of each column/ item  |
+| backfillStartKey | 1 | StartKey for the backfill to be started from |
+| useVariableDataSize	| false | Indicates whether to use variable data size/ payload for generating the `Values`|
+|dataSizeLowerBound	| 1000 | Lower bound of data size in bytes in case of variable data size is generated|
+|dataSizeUpperBound	| 5000 | Upper bound of data size in bytes in case of variable data size is generated|
+|useStaticData	| false | Indicates whether to use static data/payload for generating the `Values`|
+| preLoadKeys | false | Indicates whether keys to be generated and stored in it's in-memory(JVM) for the duration NdBench's runtime life cycle|
+
+
+#### Threads/ Workers configurations
+
+| Config Name     | Default value | Description   |
+| :------- | :---- | :--- |
+| numWriters | 1 |  Number of writer threads to used |
+| numReaders    | 1   |  Number of reader threads to be used|
+| numBackfill     | 1    |  Number of backfill threads to be used  |
+| writeRateLimit     | 100    |  Number of writes per sec per NdBench instance |
+| readRateLimit     | 100    |   Number of reads per sec per NdBench instance  |
+
+
+
+#### Tasks(Write/Read) configurations
+
+| Config Name     | Default value | Description   |
+| :------- | :---- | :--- |
+| writeEnabled | 1 |  Number of writer threads to used |
+| readEnabled | 1   |  Number of reader threads to be used|
+| backfillStartKey     | 1    |  Number of backfill threads to be used  |
+
+
+#### Debug configurations
+| Config Name     | Default value | Description   |
+| :------- | :---- | :--- |
+| statsUpdateFreqSeconds | 5 | Debug log stats update frequency in seconds |
+| statsResetFreqSeconds | 200 | Debug log stats reset frequency in seconds |
+
 
 ### How to Use Properties:
 
 Properties inherently use [Archaius](https://github.com/Netflix/Archaius) configuration.
 
-But you can use any of the above methods to supply properties whichever way you would like. (eg. [application.properties](https://github.com/Netflix/ndbench/blob/master/ndbench-core/src/main/resources/application.properties) or System properties)
+But you can use any of the [Archaius2](https://github.com/Netflix/archaius/tree/2.x) property source methods to supply properties whichever way you would like. (eg. [application.properties](https://github.com/Netflix/ndbench/blob/master/ndbench-core/src/main/resources/application.properties) or System properties)
 
 _**Another way**_ to provide your properties is by implementing IConfiguration interface.
 
