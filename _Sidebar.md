@@ -8,6 +8,7 @@
   * [[How Plugins Work]]  
   * [[Compiled Plugin]] 
   * [[Dynamic Plugin]] 
+  * [[NdBench-Available-(Default)-Plugins]]
 * [[How to contribute]]
 * [[NDBench at Netflix]]
 * [[Videos and Presentations]]
