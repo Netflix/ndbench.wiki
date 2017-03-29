@@ -12,4 +12,5 @@
 * [[How to contribute]]
 * [[NDBench at Netflix]]
 * [[Videos and Presentations]]
+* [[Artifactory]]
 * [[Contact]]
