@@ -1,4 +1,4 @@
-NdBench Cassandra Plugins Configuration
+Cassandra Plugins Configurations
 ===================
 
 NdBench configuration is backed by **Netflix OSS** - **Archaius-2** implementation
