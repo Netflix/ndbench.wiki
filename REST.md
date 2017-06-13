@@ -68,7 +68,7 @@ Using Sample `InMemoryTest` plugin with REST API (Sequence)
 **Step #1**  `GetInfo` GetDrivers REST API to see drivers available 
 > http://127.0.0.1:7001/REST/ndbench/driver/getdrivers
 
-**Step #2**  Init - Initialize driver `InMemoryTest` Driver
+**Step #2**  Init - Initialize `InMemoryTest` Driver
 > http://127.0.0.1:7001/REST/ndbench/driver/init/InMemoryTest
 
 
