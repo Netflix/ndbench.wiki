@@ -62,6 +62,17 @@ E.g. to invoke getdrivers, which is under "/driver" module, the REST call would 
 
 
 
+Using Sample `InMemoryTest` plugin with REST API (Sequence)
+--------------------------------------------
 
-
-
+| Sequence | Description| API|
+| :------- | :------- | :---- |
+Step #1 |GetDrivers REST API to see drivers available | http://127.0.0.1:7001/REST/ndbench/driver/getdrivers
+Step #2 |Init - Initialize driver | http://127.0.0.1:7001/REST/ndbench/driver/init/InMemoryTest
+Step #3 |Verify -  **Read** Single Key - To check read connectivity/ permissons of the driver to backend system | http://127.0.0.1:7001/REST/ndbench/driver/readSingle/firstkey
+Step #3 |Verify - **Write** Single Key - To check write connectivity/ permissions of the driver to backend system |http://127.0.0.1:7001/REST/ndbench/driver/writeSingle/firstkey
+Step #3 |Verify - Repeat Step #3 -  Verify **Read** Single Key - To see if previously written key is being read back from the driver |http://127.0.0.1:7001/REST/ndbench/driver/readSingle/firstkey
+Step #4 |Optional -  Data Backfill - Depends on usecase, this can be used if backfill is needed for backend datastore |http://127.0.0.1:7001/REST/ndbench/driver/startDataFillAsync
+Step #5 |Load -  Start Write Load - To start the *write* load test with defaults| http://127.0.0.1:7001/REST/ndbench/driver/startWrites
+Step #5 |Load -  Start Read Load  - To start the *read* load test with defaults| http://127.0.0.1:7001/REST/ndbench/driver/startReads
+Step #6 |STOP -  Stop Load  - To stop both *read* and *write* load tests| http://127.0.0.1:7001/REST/ndbench/driver/stop
