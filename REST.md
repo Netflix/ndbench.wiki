@@ -4,9 +4,9 @@ NdBench REST API
 Common prefix
 --------------
 
-It will depend on how you deploy your application.
+The string value of the common path prefix  for all REST calls will depend on how you deploy your application to your servlet container.
 
-The default prefix used in NDBench is as follows 
+The default prefix used in NDBench is 'REST', as follows:
 
 > http://`<HostName>`:`<ContainerPort>`/REST/ndbench/`<Module>`/`<API>`
 
