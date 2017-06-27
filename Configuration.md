@@ -15,12 +15,12 @@ NdBench Configuration
 
 ## How to Use Configuration and Properties.
 
-NdBench configuration is backed by **Netflix OSS** - **[Archaius2](https://github.com/Netflix/archaius/tree/2.x)** implementation
+NdBench configuration is backed by **Netflix OSS** - **[Archaius2](https://github.com/Netflix/archaius/tree/2.x)** implementation.
 
 ----------
 
 
-Default Configuration prefix - `ndbench.config.`
+Default Configuration prefix - `ndbench.config.`. For example `ndbench.config.numKeys`.
 
 
 Configurations at component level 
@@ -38,7 +38,7 @@ Every config has to be prefixed with configuration prefix mentioned above
 
 | Config Name     | Default value | Description   |
 | :------- | :---- | :--- |
-| numKeys | 1000 |  Number of Keys to be generated and stored in memory of NdBench instance     |
+| numKeys | 1000 |  Number of Keys to be generated and stored in memory of NdBench instance.. The number of keys you allocate may impact how your benchmark runs for plug-in clients that perform UPSERT style writes (that is: writes which create an object if the corresponding key is not present, and which update the object it if its key exists). This occurs with the Elasticsearch REST client, for example: if the number of writes you perform starts to exceed the number of keys alloted then you will see the document count in your test index cease to increase.)    |
 | numValues    | 200   |  Number of values to be generated and stored in memory of NdBench instance   |
 | dataSize     | 128    |  Data Size of each column/ item  |
 | backfillStartKey | 1 | StartKey for the backfill to be started from |
