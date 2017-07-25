@@ -103,11 +103,11 @@ the read or write rate limit at which performance starts to fall below some conf
 
 In a nutshell, this technique involves (i) setting the 
 initial read/write limit for your benchmark run to a low enough level that is guaranteed
-not to overload the data store  you are benchmarking,  and then (ii) providing implementations for  the
-autoTune[Write/Read]RateLimit methods which will first examine  three things: (1) events which encode the results of
+not to overload the data store  you are benchmarking,  and then (ii) using a benchmark driver plug-in that provides an  implementation for  the
+autoTune[Write/Read]RateLimit methods. These methods will first examine  three things: (1) events which encode the results of
 read/write operations, (2) run time statistics, and (3) the currentRateLimit. After interpretting  these
-three pieces of information the process will return a new recommended rate limit (which may be higher or
-lower than currentRateLimit.)
+three pieces of information these methods  will return a new recommended rate limit (which may be higher or
+lower than currentRateLimit.)   (As a user you don't have to write these methods, but you can only take advantage of auto-tuning if you use a plug-in that has these methods implemented.)
 
 
 The benchmark driver will attempt to raise  a rate limit from its initial to its final value in a fixed number of 
@@ -120,7 +120,7 @@ This feature is experimental. The first plug-in which implements it (Elastic sea
 implements auto-tuning for write operations, and this plug-in is yet to be open-sourced.
 
 
-Plug-in authors wishing to support this extension should provide and implementation for the 
+Plug-in authors wishing to support this extension should provide an implementation for the 
 autoTuneReadRateLimit of 
 [@NdBenchAbstractClient](https://github.com/Netflix/ndbench/blob/master/ndbench-api/src/main/java/com/netflix/ndbench/api/plugin/NdBenchAbstractClient.java) 
 
