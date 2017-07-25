@@ -77,6 +77,16 @@ Every config has to be prefixed with configuration prefix mentioned above
 | statsResetFreqSeconds | 200 | Debug log stats reset frequency in seconds |
 
 
+#### Auto-tune related configurations
+| Config Name     | Default value | Description   |
+| :------- | :---- | :--- |
+| autoTuneEnabled | false | whether or not the benchmark driver will attempt to use auto-tuning to find optimal read and write rate limits |
+| autoTuneRampPeriodMillisecs | 60 | the period within which the driver will attempt to raise  a rate limit from its initial to its final value -- must be an integral multiple of _autoTuneIncrementIntervalMillisecs_.|
+| autoTuneIncrementIntervalMillisecs | 1 | the number of steps within which the driver will attempt to adjust a rate limit from its initial to its final value, as given by the formula: _autoTuneRampPeriodMillisecs / autoTuneIncrementIntervalMillisecs_ |
+| autoTuneFinalWriteRate | 1000 | the upper bound on the write rate limit that the driver will attempt to adjust to if _autoTuneEnabled_ is set to true |
+
+
+
 ### How to Use Properties:
 
 Properties inherently use [Archaius](https://github.com/Netflix/Archaius) configuration.
@@ -86,7 +96,33 @@ But you can use any of the [Archaius2](https://github.com/Netflix/archaius/tree/
 _**Another way**_ to provide your properties is by implementing IConfiguration interface.
 
 
+### Auto-tuning
 
+Some plugin-implementations may elect to support _auto-tuning_ to minimize the manual overhead of figuring out 
+the read or write rate limit at which performance starts to fall below some configurable threshold.  
+
+In a nutshell, this technique involves (i) setting the 
+initial read/write limit for your benchmark run to a low enough level that is guaranteed
+not to overload the data store  you are benchmarking,  and then (ii) providing implementations for  the
+autoTune[Write/Read]RateLimit methods which will first examine  three things: (1) events which encode the results of
+read/write operations, (2) run time statistics, and (3) the currentRateLimit. After interpretting  these
+three pieces of information the process will return a new recommended rate limit (which may be higher or
+lower than currentRateLimit.)
+
+
+The benchmark driver will attempt to raise  a rate limit from its initial to its final value in a fixed number of 
+ steps, given by the formula: _autoTuneRampPeriodMillisecs / autoTuneIncrementIntervalMillisecs_.  At each step the 
+ new candidate limit should be determined by the previous value for the rate PLUS _(final rate - initial rate) / number-of-steps_,
+ rounded down to the nearest integer.
+ 
+
+This feature is experimental. The first plug-in which implements it (Elastic search REST client plug-in) only 
+implements auto-tuning for write operations, and this plug-in is yet to be open-sourced.
+
+
+Plug-in authors wishing to support this extension should provide and implementation for the 
+autoTuneReadRateLimit of 
+[@NdBenchAbstractClient](https://github.com/Netflix/ndbench/blob/master/ndbench-api/src/main/java/com/netflix/ndbench/api/plugin/NdBenchAbstractClient.java) 
 
 
 
