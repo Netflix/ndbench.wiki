@@ -10,6 +10,7 @@
   * [[Dynamic Plugin]] 
   * [[NdBench-Available-(Default)-Plugins]]
   * [[NdBench-Cassandra-Plugins-Configuration]]
+* [[Auto-Tuning]]
 * [[How to contribute]]
 * [[NDBench at Netflix]]
 * [[Videos and Presentations]]
