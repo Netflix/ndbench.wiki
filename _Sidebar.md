@@ -9,7 +9,7 @@
   * [[Compiled Plugin]] 
   * [[Dynamic Plugin]] 
   * [[NdBench-Available-(Default)-Plugins]]
-  * [[NdBench-Cassandra-Plugins-Configuration]]
+  * [[NdBench Cassandra Plugin Configuration]]
   * [[NdBench ES Plugin Configuration]]
 * [[Auto-Tuning]]
 * [[How to contribute]]
