@@ -20,6 +20,6 @@ Every configuration property has to be prefixed with the configuration prefix me
 |es.http|false| Whether or not to use https (defaults to using plain http.)|
 |es.indexName|ndbench_index| Index name to be used for reading and writing from Elasticsearch|
 |es.bulkWriteBatchSize|1000|If 0 then the BULK API will not be used, else if < 0 an error is raised, otherwise this setting determines how many documents to write in a given batch.  |
-|es.randomizeStrings|false|Used to determine the name of the index to write to when constructing the REST payload of documents and metadata used in a <a href=""https://www.elastic.co/guide/en/elasticsearch/reference/current/_batch_processing.html"> bulk indexing request</a>.  More information is available in the <a href="https://github.com/Netflix/ndbench/blob/master/ndbench-es-plugins/src/main/java/com/netflix/ndbench/plugin/es/IEsConfig.java">Javadoc for this attribute</a>.
+|es.randomizeStrings|false|Used to determine the name of the index to write to when constructing the REST payload of documents and metadata used in a <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/_batch_processing.html"> bulk indexing request</a>.  More information is available in the <a href="https://github.com/Netflix/ndbench/blob/master/ndbench-es-plugins/src/main/java/com/netflix/ndbench/plugin/es/IEsConfig.java">Javadoc for this attribute</a>.
 
 
