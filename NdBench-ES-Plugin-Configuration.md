@@ -14,7 +14,7 @@ Every configuration property has to be prefixed with the configuration prefix me
 
 | Config Name     | Default value | Description   |
 | :------- | :---- | :--- |
-|es.Cluster|es_testing241| Default Elasticsearch cluster to be used|
+|es.cluster|es_ndbench_test|  Elasticsearch cluster to which requests will be issued, as returned by the getEndpoints() method of any IClusterDiscovery implementation you bind in via guice. As an alternative you may simply use the hostName property (which will override any setting you define for this property.)|
 |es.nodesRefreshPeriodSeconds|60L| Time interval in seconds used to query Discovery service for the list of cluster nodes|
 |es.totalRows|10000000L| Total number of rows to used while generating load|
 |es.isDebugEnabled|false| Indicates whether debug logs are enabled or not|
