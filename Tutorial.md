@@ -53,7 +53,8 @@ cp /tmp/ndbench.war /tmp/deploy_dir
 
 6. Start Elasticsearch in Docker, listening on good 'ol port 9200
 ```
-docker run  -e xpack.security.enabled=false  -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" docker.elastic.co/elasticsearch/elasticsearch:5.6.3```
+docker run  -e xpack.security.enabled=false  -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" docker.elastic.co/elasticsearch/elasticsearch:5.6.3
+```
 
 7. Initialize client and start writing
 ```
