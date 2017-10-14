@@ -6,7 +6,5 @@ This tutorial assumes you are running Linux and have Docker installed (steps for
 Important Note: This tutorial illustrates the use of ndbench via a client plugin that is not yet open sourced, but soon will be.
 
 
-Clone the repository and build the .war file as follows: 
-
-
-clone ssh://git@stash.corp.netflix.com:7999/~cbedford/nfndbench.git
+1. Clone the repository and build the .war file as follows: 
+* clone ssh://git@stash.corp.netflix.com:7999/~cbedford/nfndbench.git
