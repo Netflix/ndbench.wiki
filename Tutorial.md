@@ -48,6 +48,21 @@ cp /tmp/ndbench.war /tmp/deploy_dir
 {"ClientDrivers":["CassJavaDriverPlugin","DynoExtFunc","DynoGetSetPipeline",
    "DynoJedis","GeodeCloudPlugin","ES_REST","LocalDynomiteProxyPlugin","InMemoryTest".... more ...
 ```
+
+
+
 6. Start Elasticsearch in Docker, listening on good 'ol port 9200
+```
+docker run -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" docker.elastic.co/elasticsearch/elasticsearch:5.6.3
+```
+
+7. Initialize client and start writing
+```
+curl http://localhost:8080/REST/ndbench/driver/init/ES_REST
+```
+* You should see this output:
+```
+{"isSuccess":true,"message":"NdBench client initiated!"}
+```
 
 
