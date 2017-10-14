@@ -58,6 +58,7 @@ cp /tmp/ndbench.war /tmp/deploy_dir
 
 
 6.  Initialize client and start writing
+* Run the following command:
 ```
 curl http://localhost:8080/REST/ndbench/driver/init/ES_REST
 ```
@@ -69,4 +70,19 @@ curl http://localhost:8080/REST/ndbench/driver/init/ES_REST
 ```
 07:13:05,533  INFO NdBenchDriver:495 - Read RPS: 0, Write RPS: 0, total RPS: 0, Success Ratio: 0%
 ```
+* Run the following command:
+```
+curl http://localhost:8080/REST/ndbench/driver/startWrites
+```
+* You should see this output in the terminal window where you ran curl:
+```
+ java.util.concurrent.TimeoutException  (a couple of these will appear initially, this is a known bug which will cause your initial success ratio to be slightly less than 100%)
+08:56:40,417  INFO NdBenchDriver:495 - Read RPS: 0, Write RPS: 35, total RPS: 35, Success Ratio: 98%
+08:56:45,417  INFO NdBenchDriver:495 - Read RPS: 0, Write RPS: 35, total RPS: 35, Success Ratio: 98%
+ 
+```
+7.  Verify that documents are being indexed into your Elasticsearch instance.
+* Run the command  curl localhost:9200/_cat/indices?v a few times and notice how the documents are continually added into the default index (ndbench_index).
+
+8.   < TO BE WRITTEN - show how ndbench statistics for total written match up with elastic search's count >
 
