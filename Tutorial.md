@@ -15,11 +15,21 @@ Important Note: This tutorial illustrates the use of ndbench via a client plugin
 2. Start tomcat in Docker (with a host-resident directory mounted, to ease copying of the .war)
 * mkdir /tmp/deploy_dir
 * docker run -d -p 8080:8080 -v /tmp/deploy_dir:/usr/local/tomcat/webapps/ tomcat:latest
-* tomcatContainerId=`docker ps -a | grep tomcat | sed -e's/tomcat.*//'`    # get id of docker tomcat container
+* tomcatContainerId=`docker ps -a | grep tomcat | sed -e's/tomcat.*//'`     
 * docker logs -f $tomcatContainerId      # tail the logs so you can see the progress of deployment
 
 3. In another terminal from where you are tailing the tomcat logs, do the following
 * cp /tmp/ndbench.war /tmp/deploy_dir
+
+4. The output of the tailed tomcat logs should contain some lines like this:
+
+`
+Deploying web application archive [/usr/local/tomcat/webapps/ROOT.war]
+   ...
+Installing NdBenchClientPlugin: com.netflix.ndbench.plugin.es.EsRestPlugin with Annotation: ES_REST
+   ... 
+Deployment of web application archive [/usr/local/tomcat/webapps/ROOT.war] has finished...
+`
 
 
 
