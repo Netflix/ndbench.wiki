@@ -1,6 +1,8 @@
 NdBench Elasticsearch Plugin Configuration
 ===================
 
+NOTE:   this documentation describes a feature that is not yet open sourced, but shortly will be ! 
+
 NdBench configuration is backed by **Netflix OSS Archaius2** implementation
 
 ----------
