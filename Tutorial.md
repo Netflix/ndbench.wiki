@@ -21,7 +21,7 @@ docker run  -e xpack.security.enabled=false -name elastic -p 9200:9200 -p 9300:9
 ```
 
 2. Start tomcat in Docker (with a host-resident directory mounted, to ease copying of the .war)
-* You will link to the elastic search Docker instance via the hostname 'elastic', which Docker will kindly set up for your.
+* You will link to the elastic search Docker instance via the hostname 'elastic', which Docker will kindly set up for you.
 ```
 mkdir /tmp/deploy_dir
 docker run -d -p 8080:8080  -link elastic   -v /tmp/deploy_dir:/usr/local/tomcat/webapps/ tomcat:latest
