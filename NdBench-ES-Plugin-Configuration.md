@@ -17,9 +17,10 @@ Every configuration property has to be prefixed with the configuration prefix me
 |es.cluster|es_ndbench_test|  Elasticsearch cluster to which requests will be issued, as returned by the getEndpoints() method of any IClusterDiscovery implementation you bind in via Guice. As an alternative you may simply use the hostName property (which will override any setting you define for this property.)|
 |es.hostname|localhost| Force  a particular host to be used when connecting to Elasticsearch (bypassing   any IClusterDiscovery implementation you may have wired in via Guice))|
 |es.restClientPort|9200| Force a particular port to be used when connecting to Elasticsearch (bypassing   any IClusterDiscovery implementation you may have wired in via Guice.) Note that if you set this property to 443 you must set isHttp to 'true'.|
-|es.isHttp|false| Whether or not to use https (defaults to using plain http.)|
+|es.http|false| Whether or not to use https (defaults to using plain http.)|
 |es.indexName|ndbench_index| Index name to be used for reading and writing from Elasticsearch|
 |es.bulkWriteBatchSize|1000|If 0 then the BULK API will not be used, else if < 0 an error is raised, otherwise this setting determines how many documents to write in a given batch.  |
-|es.isDUMMY|false| see <a href="http://google.com">hi ho</a>  or not to use https (defaults to using plain http.)|
+|es.isDUMMY|false| see <a href="https://github.com/Netflix/ndbench/blob/master/ndbench-es-plugins/src/main/java/com/netflix/ndbench/plugin/es/IEsConfig.java
+">hi ho</a>  or not to use https (defaults to using plain http.)|
 
 
