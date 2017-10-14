@@ -8,3 +8,6 @@ Important Note: This tutorial illustrates the use of ndbench via a client plugin
 
 1. Clone the repository and build the .war file as follows: 
 * clone ssh://git@stash.corp.netflix.com:7999/~cbedford/nfndbench.git
+* clone ssh://git@stash.corp.netflix.com:7999/~cbedford/nfndbench.git
+
+1. Clone the repository and build the .war file as follows: 
