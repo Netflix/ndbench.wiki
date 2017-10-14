@@ -1,7 +1,7 @@
 
 # Benchmarking Elasticsearch using a Built-from-source Ndbench .war, Deployed to Tomcat 
 
-This tutorial assumes you are running Linux and have Docker installed (steps for Mac development environments will be similar, but probably not identical.)
+This tutorial assumes you are running Linux and have curl,  Gradle (4.1+), and Docker(1.12.6+) installed (steps for Mac development environments will be similar, but probably not identical.)
 
 Important Note: This tutorial illustrates the use of ndbench via a client plugin that is not yet open sourced, but soon will be.
 
@@ -60,7 +60,7 @@ docker run -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" docker.elas
 ```
 curl http://localhost:8080/REST/ndbench/driver/init/ES_REST
 ```
-* You should see this output:
+* You should see this output in the terminal window where you ran curl:
 ```
 {"isSuccess":true,"message":"NdBench client initiated!"}
 ```
