@@ -18,7 +18,6 @@ Every configuration property has to be prefixed with the configuration prefix me
 |es.hostname|localhost| Force  a particular host to be used when connecting to Elasticsearch (bypassing   any IClusterDiscovery implementation you may have wired in via Guice))|
 |es.restClientPort|9200| Force a particular port to be used when connecting to Elasticsearch (bypassing   any IClusterDiscovery implementation you may have wired in via Guice.) Note that if you set this property to 443 you must set isHttp to 'true'.|
 |es.isHttp|false| Whether or not to use https (defaults to using plain http.)|
-
 |es.indexName|ndbench_index| Index name to be used for reading and writing from Elasticsearch|
 |es.bulkWriteBatchSize|1000|If 0 then the BULK API will not be used, else if < 0 an error is raised, otherwise this setting determines how many documents to write in a given batch.  |
 
