@@ -7,10 +7,14 @@ Important Note: This tutorial illustrates the use of ndbench via a client plugin
 
 
 1. Clone the repository and build the .war file as follows: 
-* clone git@github.com:Netflix/ndbench.git
-* cd ndbench
-* ./gradlew   clean build    # this will build the .war
-* cp ./ndbench-web/build/libs/*.war /tmp/ndbench.war    #  copy .war to easy to remember spot
+
+```
+ clone git@github.com:Netflix/ndbench.git
+ cd ndbench
+ ./gradlew   clean build    # this will build the .war
+ cp ./ndbench-web/build/libs/*.war /tmp/ndbench.war    #  copy .war to easy to remember spot
+
+```
 
 2. Start tomcat in Docker (with a host-resident directory mounted, to ease copying of the .war)
 * mkdir /tmp/deploy_dir
@@ -39,5 +43,6 @@ Important Note: This tutorial illustrates the use of ndbench via a client plugin
 {"ClientDrivers":["CassJavaDriverPlugin","DynoExtFunc","DynoGetSetPipeline",
    "DynoJedis","GeodeCloudPlugin","ES_REST","LocalDynomiteProxyPlugin","InMemoryTest".... more ...
 ```
+6. Start Elasticsearch in Docker, listening on good 'ol port 9200
 
 
