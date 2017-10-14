@@ -13,7 +13,7 @@ The benchmark driver will attempt to raise a rate limit from its initial to its 
  
 
 This feature is experimental. The first plug-in which implements it (Elastic search REST client plug-in) only 
-implements auto-tuning for write operations, and this plug-in is yet to be open-sourced.
+implements auto-tuning for write operations.
 
 
 Plug-in authors wishing to support this extension should provide an implementation for the 
