@@ -64,5 +64,8 @@ curl http://localhost:8080/REST/ndbench/driver/init/ES_REST
 ```
 {"isSuccess":true,"message":"NdBench client initiated!"}
 ```
-
+* And in the tailed log output of tomcat you should see lines like this: 
+```
+07:13:05,533  INFO NdBenchDriver:495 - Read RPS: 0, Write RPS: 0, total RPS: 0, Success Ratio: 0%
+```
 
