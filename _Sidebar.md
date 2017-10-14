@@ -18,3 +18,4 @@
 * [[Artifactory]]
 * [[FAQ]]
 * [[Contact]]
+* [[Tutorial]]
