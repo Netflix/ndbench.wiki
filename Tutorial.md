@@ -1,5 +1,5 @@
 
-# Benchmarking Elasticsearch using a Built-from-source Ndbench .war Deployed to Tomcat 
+# Benchmarking Elasticsearch using a Built-from-source Ndbench .war, Deployed to Tomcat 
 
 This tutorial assumes you are running Linux and have Docker installed (steps for Mac development environments will be similar, but probably not identical.)
 
@@ -31,5 +31,13 @@ Important Note: This tutorial illustrates the use of ndbench via a client plugin
     Deployment of web application archive [/usr/local/tomcat/webapps/ROOT.war] has finished...
 ```
 
+5. Verify the .war deployed successfully 
+* curl localhost:8080/REST/ndbench/driver/getserverstatus
+* You should see output like this:
+  
+```
+{"ClientDrivers":["CassJavaDriverPlugin","DynoExtFunc","DynoGetSetPipeline",
+   "DynoJedis","GeodeCloudPlugin","ES_REST","LocalDynomiteProxyPlugin","InMemoryTest".... more ...
+```
 
 
