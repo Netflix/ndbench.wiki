@@ -20,4 +20,6 @@ Every configuration property has to be prefixed with the configuration prefix me
 |es.isHttp|false| Whether or not to use https (defaults to using plain http.)|
 |es.indexName|ndbench_index| Index name to be used for reading and writing from Elasticsearch|
 |es.bulkWriteBatchSize|1000|If 0 then the BULK API will not be used, else if < 0 an error is raised, otherwise this setting determines how many documents to write in a given batch.  |
+|es.isDUMMY|false| see <a href="http://google.com">hi ho</a>  or not to use https (defaults to using plain http.)|
+
 
