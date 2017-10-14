@@ -23,15 +23,13 @@ Important Note: This tutorial illustrates the use of ndbench via a client plugin
 
 4. The output of the tailed tomcat logs should contain some lines like this:
 
->    Deploying web application archive [/usr/local/tomcat/webapps/ROOT.war]
->       ...
-
->    Installing NdBenchClientPlugin: com.netflix.ndbench.plugin.es.EsRestPlugin with Annotation: ES_REST
-
->       ...
-
->    Deployment of web application archive [/usr/local/tomcat/webapps/ROOT.war] has finished...
-
+```
+    Deploying web application archive [/usr/local/tomcat/webapps/ROOT.war]
+       ...
+    Installing NdBenchClientPlugin: com.netflix.ndbench.plugin.es.EsRestPlugin with Annotation: ES_REST
+       ...
+    Deployment of web application archive [/usr/local/tomcat/webapps/ROOT.war] has finished...
+```
 
 
 
