@@ -24,7 +24,7 @@ docker run  -e xpack.security.enabled=false --name=elastic -p 9200:9200 -p 9300:
 * You will link to the elastic search Docker instance via the hostname 'elastic', which Docker will kindly set up for you.
 ```
 mkdir /tmp/deploy_dir
-docker run -d -p 8080:8080  -link elastic   -v /tmp/deploy_dir:/usr/local/tomcat/webapps/ tomcat:latest
+docker run -d -p 8080:8080  --link elastic   -v /tmp/deploy_dir:/usr/local/tomcat/webapps/ tomcat:latest
 tomcatContainerId=`docker ps -a | grep tomcat | sed -e's/tomcat.*//'`     
 docker logs -f $tomcatContainerId      # tail the logs so you can see the progress of deployment
 ```
