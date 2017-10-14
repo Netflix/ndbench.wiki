@@ -23,9 +23,3 @@ Every configuration property has to be prefixed with the configuration prefix me
 |es.indexName|ndbench_index| Index name to be used for reading and writing from Elasticsearch|
 |es.bulkWriteBatchSize|1000|If isBulkWrite is true, determines how many documents to write in a given batch. Note size of a bulk write batch -- should  be < totalRows, otherwise no writes will be performed |
 
-
-
-#### Caveats
-Bulk write configuration is only respected by the REST-based driver for Elasticsearch, it is currently ignored by the native transport driver.
-
-
