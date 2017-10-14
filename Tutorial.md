@@ -5,7 +5,7 @@ This tutorial assumes you are running Linux and have curl,  Gradle (4.1+), and D
 
 Important Note: This tutorial illustrates the use of ndbench via a client plugin that is not yet open sourced, but soon will be.
 
-0. Start Elasticsearch in Docker, listening on good 'ol port 9200
+0. Start Elasticsearch in Docker -- might take a couple of minutes to download if you haven't set it up yet.
 ```
 docker run  -e xpack.security.enabled=false -name elastic -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" docker.elastic.co/elasticsearch/elasticsearch:5.6.3
 ```
@@ -21,9 +21,10 @@ docker run  -e xpack.security.enabled=false -name elastic -p 9200:9200 -p 9300:9
 ```
 
 2. Start tomcat in Docker (with a host-resident directory mounted, to ease copying of the .war)
+* You will link to the elastic search Docker instance via the hostname 'elastic', which Docker will kindly set up for your.
 ```
 mkdir /tmp/deploy_dir
-docker run -d -p 8080:8080 -v /tmp/deploy_dir:/usr/local/tomcat/webapps/ tomcat:latest
+docker run -d -p 8080:8080  -link elastic   -v /tmp/deploy_dir:/usr/local/tomcat/webapps/ tomcat:latest
 tomcatContainerId=`docker ps -a | grep tomcat | sed -e's/tomcat.*//'`     
 docker logs -f $tomcatContainerId      # tail the logs so you can see the progress of deployment
 ```
