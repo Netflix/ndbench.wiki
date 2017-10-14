@@ -1,5 +1,5 @@
 
-# Benchmarking Elasticsearch using a Built-from-source Ndbench .war, Deployed to Tomcat 
+###  Benchmarking Elasticsearch using a Built-from-source Ndbench .war, Deployed to Tomcat 
 
 This tutorial assumes you are running Linux and have curl,  Gradle (4.1+), and Docker(1.12.6+) installed (steps for Mac development environments will be similar, but probably not identical.)
 
