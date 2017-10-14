@@ -5,6 +5,11 @@ This tutorial assumes you are running Linux and have curl,  Gradle (4.1+), and D
 
 Important Note: This tutorial illustrates the use of ndbench via a client plugin that is not yet open sourced, but soon will be.
 
+0. Start Elasticsearch in Docker, listening on good 'ol port 9200
+```
+docker run  -e xpack.security.enabled=false -name elastic -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" docker.elastic.co/elasticsearch/elasticsearch:5.6.3
+```
+
 
 1. Clone the repository and build the .war file as follows: 
 ```
@@ -51,12 +56,7 @@ cp /tmp/ndbench.war /tmp/deploy_dir
 
 
 
-6. Start Elasticsearch in Docker, listening on good 'ol port 9200
-```
-docker run  -e xpack.security.enabled=false  -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" docker.elastic.co/elasticsearch/elasticsearch:5.6.3
-```
-
-7. Initialize client and start writing
+6.  Initialize client and start writing
 ```
 curl http://localhost:8080/REST/ndbench/driver/init/ES_REST
 ```
