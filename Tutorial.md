@@ -7,7 +7,19 @@ Important Note: This tutorial illustrates the use of ndbench via a client plugin
 
 
 1. Clone the repository and build the .war file as follows: 
-* clone ssh://git@stash.corp.netflix.com:7999/~cbedford/nfndbench.git
-* clone ssh://git@stash.corp.netflix.com:7999/~cbedford/nfndbench.git
+* clone git@github.com:Netflix/ndbench.git
+* cd ndbench
+* ./gradlew   clean build    # this will build the .war
+* cp ./ndbench-web/build/libs/*.war /tmp/ndbench.war    #  copy .war to easy to remember spot
 
-1. Clone the repository and build the .war file as follows: 
+2. Start tomcat in Docker (with a host-resident directory mounted, to ease copying of the .war)
+* mkdir /tmp/deploy_dir
+* docker run -d -p 8080:8080 -v /tmp/deploy_dir:/usr/local/tomcat/webapps/ tomcat:latest
+* tomcatContainerId=`docker ps -a | grep tomcat | sed -e's/tomcat.*//'`    # get id of docker tomcat container
+* docker logs -f $tomcatContainerId      # tail the logs so you can see the progress of deployment
+
+3. In another terminal from where you are tailing the tomcat logs, do the following
+* cp /tmp/ndbench.war /tmp/deploy_dir
+
+
+
