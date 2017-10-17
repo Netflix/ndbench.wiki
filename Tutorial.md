@@ -7,7 +7,11 @@ First we describe the generic set-up steps that need to be done for every data s
 
 ## Generic (Data Store Independent) Set-up Steps ##
 
-The diagram below illustrates how you would setup up Ndbench to run within a Docker container targeting read-write operations at one of the supported data stores, also running within Docker.  Of course it is unlikely you would want  to deploy mission critical services to Docker containers running on a random laptop. This tutorial is only intended to get you up and running in the simplest, most generic environment so that you can then move on to trying things out in a more realistic settings. The steps are:
+The diagram below illustrates how you would setup up Ndbench to run within a Docker container targeting read-write operations at one of the supported data stores, also running within Docker.  Of course it is unlikely you would want  to deploy mission critical services to Docker containers running on a random laptop. This tutorial is only intended to get you up and running in the simplest, most generic environment so that you can then move on to trying things out in a more realistic setting.
+
+![tutorial overview diagram](https://github.com/Netflix/ndbench/blob/master/img/tutorial.final.png)
+
+The steps are:
 
 
 1. Download source code from github
