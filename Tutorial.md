@@ -37,6 +37,88 @@ We first provide a high level overview of the steps, and then list the specific 
 
  
 
+## title
+
+
+0. Follow the 'Initial Set-up'  steps corresponding to your particular datastore in order to 
+    * download the Docker container for your datastore from the public Docker registry, and launch it with the name 'datastore'. 
+    * set up environment variables particular to your container that will be referred to in subsequent generic steps beow.
+
+
+1. Clone the repository and build the .war file as follows: 
+```
+ clone git@github.com:Netflix/ndbench.git
+ cd ndbench
+ ./gradlew   clean build    # this will build the .war
+ cp ./ndbench-web/build/libs/*.war /tmp/ndbench.war    #  copy .war to easy to remember spot
+
+```
+
+2. Start tomcat in Docker (with a host-resident directory mounted, to ease copying of the .war)
+* You will link to the Docker instance running your data store via the hostname 'datastore', which Docker will kindly set up for you.
+```
+mkdir /tmp/deploy_dir
+docker run -d -p 8080:8080  --link datastore -e CATALINA_OPTS="$CONTAINER_SPECIFIC_SETTINGS" -v /tmp/deploy_dir:/usr/local/tomcat/webapps/ tomcat:latest
+tomcatContainerId=`docker ps -a | grep tomcat | sed -e's/tomcat.*//'`     
+docker logs -f $tomcatContainerId      # tail the logs so you can see the progress of deployment
+```
+
+3. In another terminal from where you are tailing the tomcat logs, do the following
+```
+cp /tmp/ndbench.war /tmp/deploy_dir
+```
+
+4. The output of the tailed tomcat logs should contain some lines like this:
+
+```
+    Deploying web application archive [/usr/local/tomcat/webapps/ROOT.war]
+       ...<more lines>...
+    Installing NdBenchClientPlugin: com.netflix.ndbench.plugin.es.EsRestPlugin with Annotation: ES_REST
+       ...<more lines>...
+    Deployment of web application archive [/usr/local/tomcat/webapps/ROOT.war] has finished...
+```
+
+5. Verify the .war deployed successfully 
+```
+ curl localhost:8080/REST/ndbench/driver/getserverstatus
+```
+* You should see output like this:
+  
+```
+{"ClientDrivers":["CassJavaDriverPlugin","DynoExtFunc","DynoGetSetPipeline",
+   "DynoJedis","GeodeCloudPlugin","ES_REST","LocalDynomiteProxyPlugin","InMemoryTest".... more ...
+```
+
+
+6.  Initialize client and start writing
+* Run the following command:
+```
+curl http://localhost:8080/REST/ndbench/driver/init/ES_REST
+```
+* You should see this output in the terminal window where you ran curl:
+```
+{"isSuccess":true,"message":"NdBench client initiated!"}
+```
+* And in the tailed log output of tomcat you should see lines like this: 
+```
+07:13:05,533  INFO NdBenchDriver:495 - Read RPS: 0, Write RPS: 0, total RPS: 0, Success Ratio: 0%
+```
+* Run the following command:
+```
+curl http://localhost:8080/REST/ndbench/driver/startWrites
+```
+* You should see this output in the terminal window where you ran curl:
+```
+ java.util.concurrent.TimeoutException  (a couple of these will appear initially, this is a known bug which will cause your initial success ratio to be slightly less than 100%)
+08:56:40,417  INFO NdBenchDriver:495 - Read RPS: 0, Write RPS: 35, total RPS: 35, Success Ratio: 98%
+08:56:45,417  INFO NdBenchDriver:495 - Read RPS: 0, Write RPS: 35, total RPS: 35, Success Ratio: 98%
+ 
+```
+7.  Verify that data is being written into your datastore via the steps in the section corresponding to your datastore.
+
+
+8.   < TO BE WRITTEN - show how ndbench statistics for total written match up with elastic search's count >
+
 
 
 ***
