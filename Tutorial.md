@@ -45,8 +45,7 @@ We first provide a high level overview of the steps, and then list the specific 
 0. Follow the 'Initial Set-up'  steps corresponding to your particular datastore in order to 
     * download the Docker container for your datastore from the public Docker registry, and launch it with the name 'datastore'. 
     * set up environment variables particular to your container that will be referred to in subsequent generic steps beow.
-
-For example: [[link text |  NDBench ES Tutorial#Initial Set-up]]
+    * For example, if Elasticsearch was your datastore, you would follow the Initial Setup steps  [[here |  NDBench ES Tutorial#Initial Set-up]].
 
 
 1. Clone the repository and build the .war file as follows: 
