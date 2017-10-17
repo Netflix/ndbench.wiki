@@ -118,6 +118,7 @@ curl http://localhost:8080/REST/ndbench/driver/startWrites
  
 ```
 7.  Verify that data is being written into your datastore via the steps in the section corresponding to your datastore.
+ *    * For example, if Elasticsearch was your datastore, you would follow the Verification steps  [[here |  NDBench ES Tutorial#Elasticsearch-specific Verification]].
 
 
 8.   < TO BE WRITTEN - show how ndbench statistics for total written match up with elastic search's count >
