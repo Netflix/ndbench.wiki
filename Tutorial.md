@@ -46,6 +46,8 @@ We first provide a high level overview of the steps, and then list the specific 
     * download the Docker container for your datastore from the public Docker registry, and launch it with the name 'datastore'. 
     * set up environment variables particular to your container that will be referred to in subsequent generic steps beow.
 
+For example: [[link text |  NDBench ES Tutorial#Initial Set-up
+
 
 1. Clone the repository and build the .war file as follows: 
 ```
