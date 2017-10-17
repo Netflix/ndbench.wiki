@@ -1,3 +1,6 @@
+This section provides Elasticsearch-specific steps to perform at certain points in the flow of the Generic Tutorial Steps.  Please refer to that section for context.
+
+
 ## Initial Set-up
 
 0. Start Elasticsearch in Docker (this might take a couple of minutes to download if you haven't set it up yet.)
