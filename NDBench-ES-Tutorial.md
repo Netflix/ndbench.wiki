@@ -1,3 +1,4 @@
+## Initial Set-up
 
 0. Start Elasticsearch in Docker (this might take a couple of minutes to download if you haven't set it up yet.)
 ```
@@ -8,3 +9,8 @@ docker run  -e xpack.security.enabled=false --name=elastic -p 9200:9200 -p 9300:
 export CONTAINER_SPECIFIC_SETTINGS="-Dndbench.config.es.hostName=datastore"
 ```
 
+## Elasticsearch-specific Verification
+
+
+0.  Verify that documents are being indexed into your Elasticsearch instance.
+* Run the command  curl localhost:9200/_cat/indices?v a few times and notice how the documents are continually added into the default index (ndbench_index).
