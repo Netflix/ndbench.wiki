@@ -29,7 +29,7 @@ We first provide a high level overview of the steps, and then list the specific 
    link the Tomcat container to the named container (using whatever name you decided on) so that Tomcat can reach the exposed port
    in the Docker container running your data store.  
 
-   Note that when you launch Tomcat in Docker you will mount a host side directory and map that to a path in the container 
+   Note that when you launch Tomcat in Docker you will mount a host-side directory and map that to a path in the container 
    such that on the host side you can copy files and they will then be visible in the container.
 
 4. Deploy the ndbench .war to the directory on the host that is mounted to be visible in the container.
