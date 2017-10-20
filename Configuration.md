@@ -17,7 +17,19 @@ NdBench Configuration
 
 NdBench configuration is backed by **Netflix OSS** - **[Archaius2](https://github.com/Netflix/archaius/tree/2.x)** implementation.
 
+### Configuring NdBench Application Running in Tomcat 
 ----------
+The most straight-forward way to modify NdBench properties 
+when you are running via Tomcat is by adding system property 
+settings to the  CATALINA_OPTS environment variable in the /bin
+directory of your Tomcat installation.  For example, if you wished to 
+change the number of writers in your benchmark to 10, you would 
+stick the folllowing line at the very end of the file
+<TOMCAT_DIR>/bin/setenv.sh:
+
+export CATALINA_OPTS=" -Dndbench.config.numWriters=10 ... {other settings} ..."
+
+
 
 
 Default Configuration prefix - `ndbench.config.`. For example `ndbench.config.numKeys`.
