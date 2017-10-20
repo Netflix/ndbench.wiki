@@ -29,7 +29,7 @@ stick the folllowing line at the very end of the file
 
 export CATALINA_OPTS=" -Dndbench.config.numWriters=10 ... {other settings} ..."
 
-
+The approach for jetty and other containers would be similar.
 
 
 Default Configuration prefix - `ndbench.config.`. For example `ndbench.config.numKeys`.
