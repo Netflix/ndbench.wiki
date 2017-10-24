@@ -97,6 +97,7 @@ Every config has to be prefixed with configuration prefix mentioned above
 | autoTuneRampPeriodMillisecs | 60 | the period within which the driver will attempt to raise  a rate limit from its initial to its final value -- must be an integral multiple of _autoTuneIncrementIntervalMillisecs_.|
 | autoTuneIncrementIntervalMillisecs | 1 | the number of steps within which the driver will attempt to adjust a rate limit from its initial to its final value, as given by the formula: _autoTuneRampPeriodMillisecs / autoTuneIncrementIntervalMillisecs_ |
 | autoTuneFinalWriteRate | 1000 | the upper bound on the write rate limit that the driver will attempt to adjust to if _autoTuneEnabled_ is set to true |
+| autoTuneWriteFailureRatioThreshold| 0.01F | Threshold write failure ratio beyond which no auto-tune increase will occur. If failure rate grows larger than this threshold then auto-tune triggered rate increases will cease.|
 
 
 
