@@ -68,7 +68,7 @@ docker logs -f $tomcatContainerId      # tail the logs so you can see the progre
 
 3. In another terminal from where you are tailing the tomcat logs, do the following
 ```
-cp /tmp/ndbench.war /tmp/deploy_dir
+cp /tmp/ndbench.war /tmp/deploy_dir/ROOT.war
 ```
 
 4. The output of the tailed tomcat logs should contain some lines like this:
