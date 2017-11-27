@@ -13,6 +13,7 @@
   * [[NdBench ES Plugin Configuration]]
 * [[Auto-Tuning]]
 * [[How to contribute]]
+  * [[Developers Guide]]  
 * [[NDBench at Netflix]]
 * [[Videos and Presentations]]
 * [[Artifactory]]
