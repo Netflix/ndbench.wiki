@@ -17,7 +17,6 @@
 * [[Videos and Presentations]]
 * [[Artifactory]]
 * [[FAQ]]
-* [[Developers]]
 * [[Contact]]
 * [[Tutorial]]
   * [[NDBench ES Tutorial]]
