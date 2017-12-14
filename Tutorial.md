@@ -1,6 +1,6 @@
 This section provides tutorial guides to benchmarking data store performance with NDBench. 
 
-Please note that this is a work-in-progress, and also it describes components that are yet to be open sourced.
+Please note that this is a work-in-progress.
 
 First we describe the generic set-up steps that need to be done for every data store. Separate sections then describe steps that are data store-specific. Each tutorial assumes you are using Linux and have curl, Gradle (4.1+), and Docker(1.12.6+) installed (steps for Mac development environments will be similar, but probably not identical -- please feel free to add additional documentation for other environments!)
 
