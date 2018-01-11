@@ -17,9 +17,9 @@ Every configuration property has to be prefixed with the configuration prefix me
 | Config Name     | Default value | Description   |
 | :------- | :---- | :--- |
 |es.cluster|es_ndbench_test|  Allows for the discovery of the hosts comprising the Elasticsearch cluster to which requests will be issued, as returned by the getEndpoints() method of any IClusterDiscovery implementation you bind in via Guice. As an alternative you may simply use the hostName property (which will override any setting you define for this property.)|
-|es.hostname|localhost| Force  a particular host to be used when connecting to Elasticsearch (bypassing   any IClusterDiscovery implementation you may have wired in via Guice)|
-|es.restClientPort|9200| Force a particular port to be used when connecting to Elasticsearch (bypassing   any IClusterDiscovery implementation you may have wired in via Guice.) Note that if you set this property to 443 you must set isHttp to 'true'.|
-|es.http|false| Whether or not to use https (defaults to using plain http.)|
+|es.hostName|localhost| Force  a particular host to be used when connecting to Elasticsearch (bypassing   any IClusterDiscovery implementation you may have wired in via Guice)|
+|es.restClientPort|9200| Force a particular port to be used when connecting to Elasticsearch (bypassing   any IClusterDiscovery implementation you may have wired in via Guice.) Note that if you set this property to 443 you must set https to 'true'.|
+|es.https|false| Whether or not to use https (defaults to using plain http.)|
 |es.indexName|ndbench_index| Index name to be used for reading and writing from Elasticsearch|
 |es.bulkWriteBatchSize|1000|If 0 then the BULK API will not be used, else if < 0 an error is raised, otherwise this setting determines how many documents to write in a given batch.  |
 |es.randomizeStrings|false| If true then the values of string type fields written to Elasticsearch will be random, and if false the generated values for  fields  will be formed using a 'dictionary' of fake words starting with a defined prefix.  This dictionary would contain entries such as: dog-ab, dog-yb, dog-bt, etc.  <p> Setting this attribute to false results in Lucene indices that are closer to those that result from indexing  documents that contain natural language sentences. Such indices should be more compact than indices resulting from indexing documents which contain completely random gibberish.  </p>
