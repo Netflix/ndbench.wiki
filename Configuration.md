@@ -60,6 +60,7 @@ Every config has to be prefixed with configuration prefix mentioned above
 |dataSizeUpperBound	| 5000 | Upper bound of data size in bytes in case of variable data size is generated|
 |useStaticData	| false | Indicates whether to use static data/payload for generating the `Values`|
 | preLoadKeys | false | Indicates whether keys to be generated and stored in it's in-memory(JVM) for the duration NdBench's runtime life cycle|
+| zipfExponent | 0.5 | If using the ZIPFIAN Key generator this controls how skewed the [Zipf Distribution](https://en.wikipedia.org/wiki/Zipf%27s_law) is. Note that this should be between 0 (very little skew) and 0.99 (very much skew). 
 
 
 #### Threads/ Workers configurations
