@@ -3,9 +3,6 @@
 NdBench Plugins
 ===================
 
-Cassandra plugins
---------------
-
 | PluginName |Domain| Description|
 | :------- | :---- | :--- |
 |CassAstyanaxPlugin| cass | Astyanax Generic plugin - For details on the data model, refer this link - [datamodel](https://github.com/Netflix/ndbench/blob/master/ndbench-cass-plugins/src/main/java/com/netflix/ndbench/plugin/cass/CassAstyanaxPlugin.java)|
