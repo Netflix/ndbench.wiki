@@ -10,7 +10,7 @@
   * [[Dynamic Plugin]] 
   * [[(Default)-Plugins]]
   * [[Cassandra Plugin]]
-  * [[ES Plugin]]
+  * [[Elasticsearch Plugin]]
 * [[Auto-Tuning]]
 * [[How to contribute]]
   * [[Developers Guide]]  
