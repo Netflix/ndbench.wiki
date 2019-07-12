@@ -60,7 +60,8 @@ Every config has to be prefixed with configuration prefix mentioned above
 |dataSizeUpperBound	| 5000 | Upper bound of data size in bytes in case of variable data size is generated|
 | preLoadKeys | false | Indicates whether keys to be generated and stored in it's in-memory(JVM) for the duration NdBench's runtime life cycle|
 | zipfExponent | 0.5 | If using the ZIPFIAN Key generator this controls how skewed the [Zipf Distribution](https://en.wikipedia.org/wiki/Zipf%27s_law) is. Note that this should be between 0 (very little skew) and 0.99 (very much skew). 
-
+| generateCheckSum | false | If set to true, DefaultDataGenerator generates values which have checksum of the value embedded.
+| validateCheckSum | false | If set to true, readers may parse the read value and validate if the embedded checksum is still valid for the read value. This will adversely impact the read performance as it involves parsing the value, generating and comparing checksums.
 
 #### Threads/ Workers configurations
 
