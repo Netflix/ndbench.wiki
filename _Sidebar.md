@@ -12,6 +12,7 @@
     * [[Cassandra Plugin]]
     * [[Elasticsearch Plugin]]
 * [[Auto-Tuning]]
+* [[Fuzz Testing]]
 * [[How to contribute]]
   * [[Developers Guide]]  
 * [[NDBench at Netflix]]
