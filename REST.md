@@ -16,9 +16,9 @@ E.g. to invoke getdrivers, which is under "/driver" module, the REST call would 
 
 #### NdBench Driver Resource REST API
 
-| Module | API |Description| Query params|
-| :------- | :------- | :---- | :--- |
-|/driver|/initfromscript| Initializes dynamic plugin from script ||
+| Module | API |Description| Query params|Header|Body|
+| :------- | :------- | :---- | :--- | :--- | :--- |
+|/driver|/initfromscript| Initializes dynamic plugin from script ||multipart/form-data|utf-8 encoded Java/Groovy script
 |/driver|/startDataFill|Start the data fill process||
 |/driver|/startDataFillAsync|Start the data fill process asynchronously.||
 |/driver|/startConditionalDataFill|Starts the conditional data fill process.||
