@@ -11,6 +11,6 @@ There are two repositories that we use depending on the type of [release](https:
 ````
     repositories {
       jcenter()
-      maven { url 'https://dl.bintray.com/netflixoss/oss-candidate/' }
+      maven { url 'https://artifacts-oss.netflix.net/maven-oss-candidates/' }
     }
 ````
