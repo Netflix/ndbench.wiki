@@ -23,3 +23,6 @@ When load testing, keys are generated differently based on which load pattern is
 * random: pick from the key set randomly (ie. uniform distribution)
 * sliding_window: given a window size and test duration (in seconds), picks keys only from the current "window". The window slides at a constant rate throughout the test duration.
 * zipfian: pick from the key set using a [Zipf distribution](https://en.wikipedia.org/wiki/Zipf's_law).
+
+### How values are generated
+Plugins must implement the `init(DataGenerator)` method which receives a [DataGenerator](https://github.com/Netflix/ndbench/blob/c6c5434f4ce18963ecc9e6b97257c68f89f6391a/ndbench-core/src/main/java/com/netflix/ndbench/core/generators/DefaultDataGenerator.java) object.
