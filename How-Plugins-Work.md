@@ -7,3 +7,19 @@ All classes which are annotated with [@NdBenchClientPlugin](https://github.com/N
 At runtime, one of the installed/ registered plugins are loaded based on the REST call (`/REST/ndbench/driver/init/<PluginName>`) for initialization.
 
 As these plugins are loaded, [NdBenchDriver](https://github.com/Netflix/ndbench/blob/master/ndbench-core/src/main/java/com/netflix/ndbench/core/NdBenchDriver.java) uses [NdBenchClient](https://github.com/Netflix/ndbench/blob/master/ndbench-api/src/main/java/com/netflix/ndbench/api/plugin/NdBenchClient.java) interface to operate on underlying plugin implementation.
+
+
+### How keys are generated
+NDBench plugins implement at least `readSingle(String key)` and `writeSingle(String key)` methods. The parameters that affect key generation are:
+
+1. `numKeys` configuration value.
+2. Whether we are backfilling (ie. `/backfill`) or load testing (ie. `/start`, `/startReads`, or `/startWrites`).
+3. If load testing, which load pattern is used (eg. `random`, `sliding_window`, `zipfian`).
+
+`numKeys` is the size of key set eligible for selection. For example, `numKeys=100` may generate String keys from `"T0" to `"T100"`.
+When we are backfilling, the goal is to generate every key exactly once and send it to the plugin's `writeSingle()` method.
+When load testing, keys are generated differently based on which load pattern is used:
+
+* `random`: pick from the key set randomly (ie. uniform distribution)
+* `sliding_window`: given a window size and test duration (in seconds), picks keys only from the current "window". The window slides at a constant rate throughout the test duration.
+* `zipfian`: pick from the key set using a [Zipf distribution](https://en.wikipedia.org/wiki/Zipf's_law).
