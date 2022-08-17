@@ -41,10 +41,10 @@ Configurations at component level
 
 
 > **Note:**
-Every config has to be prefixed with configuration prefix mentioned above
+Every config has to be prefixed with configuration prefix mentioned above.
 
 
-[Archaius2](https://github.com/Netflix/archaius/tree/2.x) provides a variety of property sources which can be used to configure NDBench
+[Archaius2](https://github.com/Netflix/archaius/tree/2.x) provides a variety of property sources which can be used to configure NDBench. Configuration value changes during runtime require a restart to take effect. See the `/config/tunable` REST API for configurations that can be set at runtime without a restart.
 
 
 #### Data generator configurations
