@@ -20,7 +20,7 @@ NDBench plugins implement at least `readSingle(String key)` and `writeSingle(Str
 When we are backfilling, the goal is to generate every key exactly once and send it to the plugin's `writeSingle()` method.
 When load testing, keys are generated differently based on which load pattern is used:
 
-* random: pick from the key set randomly (ie. uniform distribution)
+* random: pick from the key set randomly (ie. uniform distribution).
 * sliding_window: given a window size and test duration (in seconds), picks keys only from the current "window". The window slides at a constant rate throughout the test duration.
 * zipfian: pick from the key set using a [Zipf distribution](https://en.wikipedia.org/wiki/Zipf's_law).
 
@@ -28,6 +28,6 @@ When load testing, keys are generated differently based on which load pattern is
 Plugins must implement the `init(DataGenerator)` method which receives a [DefaultDataGenerator](https://github.com/Netflix/ndbench/blob/c6c5434f4ce18963ecc9e6b97257c68f89f6391a/ndbench-core/src/main/java/com/netflix/ndbench/core/generators/DefaultDataGenerator.java) object whose `getRandomValue()`
 method can then be called to generate random String values. The following configurations affect the returned values:
 
-1. *dataSize*: the size in bytes
+1. *dataSize*: the size in bytes.
 2. *useVariableDataSize*: if true, the size will instead by picked randomly (ie. uniform distribution) in [*dataSizeLowerBound*, *dataSizeUpperBound*).
 3. *numValues*: NDBench caches this many values initially, and every 10ms changes one of them to a new value. Therefore, the higher this number, the more likely to get a unique value (and the more JVM memory used).
