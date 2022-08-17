@@ -17,7 +17,9 @@ NDBench plugins implement at least `readSingle(String key)` and `writeSingle(Str
 3. If load testing, which load pattern is used (eg. random, sliding_window, zipfian).
 
 *numKeys* is the size of key set eligible for selection. For example, *numKeys=100* may generate String keys from `"T0"` to `"T99"`.
-When we are backfilling, the goal is to generate every key exactly once and send it to the plugin's `writeSingle()` method.
+
+When backfilling, every key in the set is generate exactly once and sent to the plugin's `writeSingle()` method.
+
 When load testing, keys are generated differently based on which load pattern is used:
 
 * random: pick from the key set randomly (ie. uniform distribution).
