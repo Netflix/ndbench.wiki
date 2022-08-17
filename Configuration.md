@@ -49,39 +49,38 @@ Every config has to be prefixed with configuration prefix mentioned above
 
 #### Data generator configurations
 
-| Config Name     | Default value | Description   |
-| :------- | :---- | :--- |
-| numKeys | 1000 |  Number of Keys to be generated and stored in memory of NdBench instance.. The number of keys you allocate may impact how your benchmark runs for plug-in clients that perform UPSERT style writes (that is: writes which create an object if the corresponding key is not present, and which update the object it if its key exists). This occurs with the Elasticsearch REST client, for example: if the number of writes you perform starts to exceed the number of keys alloted then you will see the document count in your test index cease to increase.)    |
-| numValues    | 200   |  Number of values to be generated and stored in memory of NdBench instance   |
-| dataSize     | 128    |  Data Size of each column/ item  |
-| backfillStartKey | 1 | StartKey for the backfill to be started from |
-| useVariableDataSize	| false | Indicates whether to use variable data size/ payload for generating the `Values`|
-|dataSizeLowerBound	| 1000 | Lower bound of data size in bytes in case of variable data size is generated|
-|dataSizeUpperBound	| 5000 | Upper bound of data size in bytes in case of variable data size is generated|
-| preLoadKeys | false | Indicates whether keys to be generated and stored in it's in-memory(JVM) for the duration NdBench's runtime life cycle|
-| zipfExponent | 0.5 | If using the ZIPFIAN Key generator this controls how skewed the [Zipf Distribution](https://en.wikipedia.org/wiki/Zipf%27s_law) is. Note that this should be between 0 (very little skew) and 0.99 (very much skew). 
-| generateCheckSum | false | If set to true, DefaultDataGenerator generates values which have checksum of the value embedded.
-| validateCheckSum | false | If set to true, readers may parse the read value and validate if the embedded checksum is still valid for the read value. This will adversely impact the read performance as it involves parsing the value, generating and comparing checksums.
+| Config Name     | Property path | Default value | Description   |
+| :------- | :---- | :--- | :--- |
+| numKeys | ndbench.config.numKeys |1000 |  Number of Keys to be generated and stored in memory of NdBench instance.. The number of keys you allocate may impact how your benchmark runs for plug-in clients that perform UPSERT style writes (that is: writes which create an object if the corresponding key is not present, and which update the object it if its key exists). This occurs with the Elasticsearch REST client, for example: if the number of writes you perform starts to exceed the number of keys alloted then you will see the document count in your test index cease to increase.)    |
+| numValues    | ndbench.config.numValues | 200   |  Number of values to be generated and stored in memory of NdBench instance   |
+| dataSize     | ndbench.config.dataSize | 128    |  Data Size of each column/ item  |
+| backfillStartKey | ndbench.config.backfillStartKey | 1 | StartKey for the backfill to be started from |
+| useVariableDataSize	| ndbench.config.useVariableDataSize | false | Indicates whether to use variable data size/ payload for generating the `Values`|
+|dataSizeLowerBound	| ndbench.config.dataSizeLowerBound | 1000 | Lower bound of data size in bytes in case of variable data size is generated|
+|dataSizeUpperBound	| ndbench.config.dataSizeUpperBound | 5000 | Upper bound of data size in bytes in case of variable data size is generated|
+| preLoadKeys | ndbench.config.preLoadKeys | false | Indicates whether keys to be generated and stored in it's in-memory(JVM) for the duration NdBench's runtime life cycle|
+| zipfExponent | ndbench.config.zipfExponent | 0.5 | If using the ZIPFIAN Key generator this controls how skewed the [Zipf Distribution](https://en.wikipedia.org/wiki/Zipf%27s_law) is. Note that this should be between 0 (very little skew) and 0.99 (very much skew). 
+| generateCheckSum | ndbench.config.generateCheckSum | false | If set to true, DefaultDataGenerator generates values which have checksum of the value embedded.
+| validateCheckSum | ndbench.config.validateCheckSum | false | If set to true, readers may parse the read value and validate if the embedded checksum is still valid for the read value. This will adversely impact the read performance as it involves parsing the value, generating and comparing checksums.
 
 #### Threads/ Workers configurations
 
-| Config Name     | Default value | Description   |
-| :------- | :---- | :--- |
-| numWriters | 1 |  Number of writer threads to used |
-| numReaders    | 1   |  Number of reader threads to be used|
-| numBackfill     | 1    |  Number of backfill threads to be used  |
-| writeRateLimit     | 100    |  Number of writes per sec per NdBench instance |
-| readRateLimit     | 100    |   Number of reads per sec per NdBench instance  |
+| Config Name     | Property path | Default value | Description   |
+| :------- | :---- | :--- | :--- |
+| numWriters | ndbench.config.numWriters | `Runtime.availableProcessors() * 4`  |  Number of writer threads to used |
+| numReaders    | ndbench.config.numReaders | `Runtime.availableProcessors() * 4`   |  Number of reader threads to be used|
+| backfillKeySlots     | ndbench.config.backfillKeySlots | 1    |  Number of backfill threads to be used  |
+| writeRateLimit     | ndbench.config.writeRateLimit | 100    |  Number of writes per sec per NdBench instance |
+| readRateLimit     | ndbench.config.readRateLimit | 100    |   Number of reads per sec per NdBench instance  |
 
 
 
 #### Tasks(Write/Read) configurations
 
-| Config Name     | Default value | Description   |
-| :------- | :---- | :--- |
-| writeEnabled | 1 |  Number of writer threads to used |
-| readEnabled | 1   |  Number of reader threads to be used|
-| backfillStartKey     | 1    |  Number of backfill threads to be used  |
+| Config Name     | Property path | Default value | Description   |
+| :------- | :---- | :--- | :--- |
+| writeEnabled | ndbench.config.writeEnabled | true |  Enable writes |
+| readEnabled | ndbench.config.readEnabled | true |  Enable reads |
 
 
 #### Debug configurations
