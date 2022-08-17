@@ -52,11 +52,11 @@ Every config has to be prefixed with configuration prefix mentioned above.
 | Config Name     | Property path | Default value | Description   |
 | :------- | :---- | :--- | :--- |
 | numKeys | ndbench.config.numKeys |1000 |  Number of Keys to be generated and stored in memory of NdBench instance.. The number of keys you allocate may impact how your benchmark runs for plug-in clients that perform UPSERT style writes (that is: writes which create an object if the corresponding key is not present, and which update the object it if its key exists). This occurs with the Elasticsearch REST client, for example: if the number of writes you perform starts to exceed the number of keys alloted then you will see the document count in your test index cease to increase.)    |
-| numValues    | ndbench.config.numValues | 200   |  Number of values to be generated and stored in memory of NdBench instance   |
-| dataSize     | ndbench.config.dataSize | 128    |  Data Size of each column/ item  |
+| numValues    | ndbench.config.numValues | 200   |  Number of unique values to be generated and stored in memory of NdBench instance   |
+| dataSize     | ndbench.config.dataSize | 128    |  Size in bytes of Strings returned from  `DataGenerator.getRandomValue()` |
 | backfillStartKey | ndbench.config.backfillStartKey | 1 | StartKey for the backfill to be started from |
-| useVariableDataSize	| ndbench.config.useVariableDataSize | false | Indicates whether to use variable data size/ payload for generating the `Values`|
-|dataSizeLowerBound	| ndbench.config.dataSizeLowerBound | 1000 | Lower bound of data size in bytes in case of variable data size is generated|
+| useVariableDataSize	| ndbench.config.useVariableDataSize | false | If true, will randomly pick (ie. uniform distribution) the value size in bytes in `[dataSizeLowerBound, dataSizeUpperBound)` |
+|dataSizeLowerBound	| ndbench.config.dataSizeLowerBound | 1000 | Lower bound of data size in bytes in case of variable data size is generated |
 |dataSizeUpperBound	| ndbench.config.dataSizeUpperBound | 5000 | Upper bound of data size in bytes in case of variable data size is generated|
 | preLoadKeys | ndbench.config.preLoadKeys | false | Indicates whether keys to be generated and stored in it's in-memory(JVM) for the duration NdBench's runtime life cycle|
 | zipfExponent | ndbench.config.zipfExponent | 0.5 | If using the ZIPFIAN Key generator this controls how skewed the [Zipf Distribution](https://en.wikipedia.org/wiki/Zipf%27s_law) is. Note that this should be between 0 (very little skew) and 0.99 (very much skew). 
