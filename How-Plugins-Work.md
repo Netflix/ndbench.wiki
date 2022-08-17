@@ -29,5 +29,5 @@ Plugins must implement the `init(DataGenerator)` method which receives a [Defaul
 method can then be called to generate random String values. The following configurations affect the returned values:
 
 1. *dataSize*: the size in bytes
-2. *useVariableDataSize*: if true, the size will instead by picked randomly (ie. uniform distribution) in [*dataSizeLowerBound*, * dataSizeUpperBound*).
+2. *useVariableDataSize*: if true, the size will instead by picked randomly (ie. uniform distribution) in [*dataSizeLowerBound*, *dataSizeUpperBound*).
 3. *numValues*: NDBench caches this many values initially, and every 10ms changes one of them to a new value. Therefore, the higher this number, the more likely to get a unique value (and the more JVM memory used).
