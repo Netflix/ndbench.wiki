@@ -9,6 +9,10 @@ At runtime, one of the installed/ registered plugins are loaded based on the RES
 As these plugins are loaded, [NdBenchDriver](https://github.com/Netflix/ndbench/blob/master/ndbench-core/src/main/java/com/netflix/ndbench/core/NdBenchDriver.java) uses [NdBenchClient](https://github.com/Netflix/ndbench/blob/master/ndbench-api/src/main/java/com/netflix/ndbench/api/plugin/NdBenchClient.java) interface to operate on underlying plugin implementation.
 
 
+### Plugin development tips
+
+1. Always map `key` to your workload's primary key. This will allow you to take full advantage of NDBench's key set size, load pattern, and backfill capabilities. If you don't map `key` to your primary key (eg. generate primary key randomly), then NDBench's backfill will only backfill a fraction of keys, and you will have to re-implement key set size and load pattern in your plugin.
+
 ### How keys are generated
 NDBench plugins implement at least `readSingle(String key)` and `writeSingle(String key)` methods. The parameters that affect key generation are:
 
