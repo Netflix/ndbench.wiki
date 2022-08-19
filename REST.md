@@ -16,7 +16,7 @@ E.g. to invoke getdrivers, which is under "/driver" module, the REST call would 
 
 #### NdBench Driver Resource REST API
 
-| Module | API |Description| Query params|Header|Body|
+| Module | API |Description| Optional query params|Header|Body|
 | :------- | :------- | :---- | :--- | :--- | :--- |
 |/driver|/initfromscript| Initializes dynamic plugin from script ||multipart/form-data|utf-8 encoded Java/Groovy script
 |/driver|/startDataFill|Start the data fill process||
@@ -26,10 +26,10 @@ E.g. to invoke getdrivers, which is under "/driver" module, the REST call would 
 |/driver|/stopDataFill| Stops data fill process||
 |/driver|/shutdownDataFill| stops data fill process||
 |/driver|/init/{client}|Initializing the client defined in {client}| client name|
-|/driver|/start|Starts the NDBench test both read and write||
-|/driver|/startReads|Starts the NDBench read tests||
+|/driver|/start|Starts the NDBench test both read and write|*loadPattern* (String) One of `random`, `sliding_window`, or `zipfian`; default `random`\n*windowSize* (int) Window size for `sliding_window` pattern\n*durationInSec* (int) Test duration for `sliding_window`\n*bulkSize* (int) Number of keys to call `readBulk()`/`writeBulk()` API's; default 1 (`readSingle()`/`writeSingle()` API's will be called)|
+|/driver|/startReads|Starts the NDBench read tests|Same as /start|
 |/driver|/stopReads|Stops the NDBench read tests||
-|/driver|/startWrites|Starts the NDBench write tests||
+|/driver|/startWrites|Starts the NDBench write tests|Same as /start|
 |/driver|/stopWrites|Stops the NDBench read tests||
 |/driver|/stop|Stops the NDBench test both read and write||
 |/driver|/readSingle/{key}| Reads single key from initialized driver| key|
