@@ -54,7 +54,6 @@ Every config has to be prefixed with configuration prefix mentioned above.
 | numKeys | ndbench.config.numKeys |1000 |  Number of Keys to be generated and stored in memory of NdBench instance.. The number of keys you allocate may impact how your benchmark runs for plug-in clients that perform UPSERT style writes (that is: writes which create an object if the corresponding key is not present, and which update the object it if its key exists). This occurs with the Elasticsearch REST client, for example: if the number of writes you perform starts to exceed the number of keys alloted then you will see the document count in your test index cease to increase.)    |
 | numValues    | ndbench.config.numValues | 200   |  Value cache size. The higher the number, the more JVM memory used and more likely to get a unique value from `DataGenerator.getRandomValue()` |
 | dataSize     | ndbench.config.dataSize | 128    |  Size in bytes of value String's |
-| backfillStartKey | ndbench.config.backfillStartKey | 1 | StartKey for the backfill to be started from |
 | useVariableDataSize	| ndbench.config.useVariableDataSize | false | If true, will randomly pick (ie. uniform distribution) the value size in bytes in `[dataSizeLowerBound, dataSizeUpperBound)` |
 |dataSizeLowerBound	| ndbench.config.dataSizeLowerBound | 1000 | Lower bound of data size in bytes in case of variable data size is generated |
 |dataSizeUpperBound	| ndbench.config.dataSizeUpperBound | 5000 | Upper bound of data size in bytes in case of variable data size is generated|
